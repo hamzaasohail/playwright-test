@@ -14,7 +14,6 @@ test('Logout Test', async ({ page }) => {
         loginData.email,
         loginData.password
     );
-    await loginPage.verifyLoginSuccess();
 
     // Logout
     await logoutPage.logout();

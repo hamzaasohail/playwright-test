@@ -8,13 +8,12 @@ export class LogoutPage {
         this.logoutButton = page.getByRole('button', { name: 'Log out' });
     }
 
-    // Logout
     async logout() {
         await this.logoutButton.click();
     }
 
-    // Verify Logout
     async verifyLogoutSuccess() {
-        await expect(this.page).toHaveURL(/auth\/login/);
+        await expect(this.page).toHaveURL(/login/);
     }
+
 }

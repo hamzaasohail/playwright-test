@@ -7,12 +7,12 @@ export class LoginPage {
 
         this.emailTextbox = page.getByRole('textbox', { name: 'Email' });
         this.passwordTextbox = page.getByRole('textbox', { name: 'Password' });
-        this.loginButton = page.getByRole('button', { name: 'Log in' });
+        this.signInButton = page.getByRole('button', { name: 'Sign In' });
     }
 
-    // Open Login Page
+    // Navigate to Login Page
     async navigate() {
-        await this.page.goto('https://app.aiora.world/auth/login');
+        await this.page.goto('https://debtshield-staging.lovable.app/login');
     }
 
     // Enter Email
@@ -25,20 +25,20 @@ export class LoginPage {
         await this.passwordTextbox.fill(password);
     }
 
-    // Click Login Button
-    async clickLogin() {
-        await this.loginButton.click();
+    // Click Sign In
+    async clickSignIn() {
+        await this.signInButton.click();
     }
 
     // Complete Login
     async login(email, password) {
         await this.enterEmail(email);
         await this.enterPassword(password);
-        await this.clickLogin();
+        await this.clickSignIn();
     }
 
     // Verify Login
     async verifyLoginSuccess() {
-        await expect(this.page).not.toHaveURL(/auth\/login/);
+        await expect(this.page).not.toHaveURL(/login/);
     }
 }

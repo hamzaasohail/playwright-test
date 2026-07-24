@@ -8,11 +8,10 @@ test('Valid Login', async ({ page }) => {
 
     await loginPage.navigate();
 
-    await loginPage.enterEmail(loginData.email);
-
-    await loginPage.enterPassword(loginData.password);
-
-    await loginPage.clickLogin();
+    await loginPage.login(
+        loginData.email,
+        loginData.password
+    );
 
     await loginPage.verifyLoginSuccess();
 
