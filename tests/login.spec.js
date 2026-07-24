@@ -1,23 +1,19 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
+import { LoginPage } from '../pages/loginPage';
+import { loginData } from '../data/loginData';
 
 test('Valid Login', async ({ page }) => {
 
-  // Open the login page
-  await page.goto('https://app.aiora.world/auth/login');
+    const loginPage = new LoginPage(page);
 
-  // Enter email
-  await page.getByRole('textbox', { name: 'Email' })
-    .fill('hmalik633@gmail.com');
+    await loginPage.navigate();
 
-  // Enter password
-  await page.getByRole('textbox', { name: 'Password' })
-    .fill('test1234');
+    await loginPage.enterEmail(loginData.email);
 
-  // Click the Login button
-  await page.getByRole('button', { name: 'Log in' })
-    .click();
+    await loginPage.enterPassword(loginData.password);
 
-  // Verify login was successful
-  await expect(page).not.toHaveURL(/auth\/login/);
+    await loginPage.clickLogin();
+
+    await loginPage.verifyLoginSuccess();
 
 });
