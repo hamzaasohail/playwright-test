@@ -1,4 +1,4 @@
 export const loginData = {
-    email: 'agency03@yopmail.com',
+    email: 'hi@yopmail.com',
     password: '111111'
 };
