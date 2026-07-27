@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test';
 
 export class LoginPage {
-
     constructor(page) {
         this.page = page;
 
@@ -12,33 +11,29 @@ export class LoginPage {
 
     // Navigate to Login Page
     async navigate() {
-        await this.page.goto('https://debtshield-staging.lovable.app/login');
-    }
+        await this.page.goto('https://debtshield-staging.lovable.app/login', {
+            waitUntil: 'networkidle',
+        });
 
-    // Enter Email
-    async enterEmail(email) {
-        await this.emailTextbox.fill(email);
-    }
-
-    // Enter Password
-    async enterPassword(password) {
-        await this.passwordTextbox.fill(password);
-    }
-
-    // Click Sign In
-    async clickSignIn() {
-        await this.signInButton.click();
+        await expect(this.page).toHaveURL(/login/);
     }
 
     // Complete Login
     async login(email, password) {
-        await this.enterEmail(email);
-        await this.enterPassword(password);
-        await this.clickSignIn();
+        await this.emailTextbox.fill(email);
+        await this.passwordTextbox.fill(password);
+
+        await Promise.all([
+            this.page.waitForLoadState('networkidle'),
+            this.signInButton.click(),
+        ]);
     }
 
     // Verify Login
     async verifyLoginSuccess() {
-        await expect(this.page).not.toHaveURL(/login/);
+        // Replace 'dashboard' with your application's landing page
+        await expect(this.page).toHaveURL(/dashboard/, {
+            timeout: 15000,
+        });
     }
 }
